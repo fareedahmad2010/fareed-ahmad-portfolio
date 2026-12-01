@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
+  <title id="title">Custom website preview</title>
+  <desc id="desc">A responsive business website displayed in a modern browser window.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cce8ff"/><stop offset=".52" stop-color="#c7d7ff"/><stop offset="1" stop-color="#b9f0ed"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4da"/><stop offset="1" stop-color="#ffc884"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3177f6"/><stop offset="1" stop-color="#5d9cff"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="24" stdDeviation="25" flood-color="#3a5987" flood-opacity=".17"/></filter>
+  </defs>
+  <rect width="1440" height="960" rx="42" fill="#eaf3ff"/>
+  <rect x="47" y="45" width="1346" height="870" rx="32" fill="#fff" filter="url(#shadow)"/>
+  <path d="M79 45h1282a32 32 0 0 1 32 32v44H47V77a32 32 0 0 1 32-32Z" fill="#f7faff"/>
+  <circle cx="84" cy="86" r="9" fill="#ff8e87"/><circle cx="116" cy="86" r="9" fill="#ffc65e"/><circle cx="148" cy="86" r="9" fill="#53cfa1"/>
+  <rect x="462" y="70" width="514" height="32" rx="16" fill="#eaf0f8"/><text x="719" y="91" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#8493a8">yourbusiness.com</text>
+  <rect x="85" y="151" width="1270" height="710" rx="20" fill="#fff"/>
+  <text x="126" y="203" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#173259">NORTHSTAR <tspan fill="#2d72ef">STUDIO</tspan></text>
+  <text x="745" y="202" font-family="Arial,sans-serif" font-size="14" fill="#64758e">Services</text><text x="842" y="202" font-family="Arial,sans-serif" font-size="14" fill="#64758e">About</text><text x="925" y="202" font-family="Arial,sans-serif" font-size="14" fill="#64758e">Projects</text>
+  <rect x="1127" y="174" width="176" height="48" rx="24" fill="#2468ef"/><text x="1215" y="204" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">LET'S TALK</text>
+  <text x="126" y="331" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#3477ed">BUILT AROUND YOUR NEXT STEP</text>
+  <text x="126" y="405" font-family="Arial,sans-serif" font-size="55" font-weight="700" fill="#172a49">A better way to</text><text x="126" y="470" font-family="Arial,sans-serif" font-size="55" font-weight="700" fill="#3477ed">show your business.</text>
+  <text x="126" y="519" font-family="Arial,sans-serif" font-size="18" fill="#64758e">A clear, responsive website that helps visitors</text><text x="126" y="548" font-family="Arial,sans-serif" font-size="18" fill="#64758e">understand what you do and what to do next.</text>
+  <rect x="126" y="592" width="188" height="54" rx="27" fill="url(#blue)"/><text x="220" y="625" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">EXPLORE THE SITE</text>
+  <rect x="712" y="260" width="591" height="360" rx="28" fill="url(#sky)"/>
+  <circle cx="1142" cy="336" r="54" fill="url(#sun)"/>
+  <path d="M712 532 875 387l132 101 117-88 179 149v71H712Z" fill="#88b6d1"/><path d="m712 572 206-156 141 126 105-79 139 94v63H712Z" fill="#4c83b0"/><path d="M712 578c139-12 187 36 316 22 103-11 157-49 275-39v95H712Z" fill="#edf7f7"/>
+  <rect x="748" y="676" width="165" height="106" rx="18" fill="#eef4ff"/><rect x="936" y="676" width="165" height="106" rx="18" fill="#f1fbf9"/><rect x="1124" y="676" width="165" height="106" rx="18" fill="#fff6ea"/>
+  <circle cx="781" cy="710" r="12" fill="#3477ed"/><circle cx="969" cy="710" r="12" fill="#46bca6"/><circle cx="1157" cy="710" r="12" fill="#f5a75f"/>
+  <rect x="781" y="742" width="95" height="7" rx="4" fill="#8090a7"/><rect x="969" y="742" width="95" height="7" rx="4" fill="#8090a7"/><rect x="1157" y="742" width="95" height="7" rx="4" fill="#8090a7"/>
+  <text x="126" y="790" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#8493a8">A CLEAN STRUCTURE · THOUGHTFUL DETAILS · MADE FOR EVERY SCREEN</text>
+</svg>
