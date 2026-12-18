@@ -1,6 +1,6 @@
 /* Full editorial scroll experience for the home page. Uses Fareed's own brand, work and red-black palette. */
 .home-editorial { overflow-x: clip; background: #080709; }
-.home-editorial .header { position: sticky; top: 0; height: 78px; z-index: 80; }
+.home-editorial .header { position: sticky; top: 0; height: 78px; z-index: 80; backdrop-filter: none; }
 .home-editorial .menu-toggle { display: inline-flex; align-items: center; gap: 15px; padding: 10px 0 10px 16px; background: transparent; color: #f7f3f2; border: 0; cursor: pointer; font: 600 10px var(--font); letter-spacing: .18em; }
 .home-editorial .menu-toggle i { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid #71404b; border-radius: 50%; color: var(--lime); font: 400 20px/1 var(--font); font-style: normal; transition: transform .35s, background .35s; }
 .home-editorial .menu-toggle[aria-expanded="true"] i { transform: rotate(45deg); background: #f03b5a18; }
