@@ -6,10 +6,13 @@ if (brandIntro && document.documentElement.classList.contains('intro-pending')) 
     if (introFinished) return;
     introFinished = true;
     document.documentElement.classList.add('intro-leaving');
-    window.setTimeout(() => document.documentElement.classList.remove('intro-pending', 'intro-leaving'), 470);
+    window.setTimeout(() => {
+      document.documentElement.classList.remove('intro-pending', 'intro-leaving');
+      window.dispatchEvent(new Event('brand-intro-finished'));
+    }, 470);
   };
   brandIntro.querySelector('.brand-intro-skip')?.addEventListener('click', finishBrandIntro);
-  window.setTimeout(finishBrandIntro, document.body.classList.contains('home-editorial') ? 2550 : 1550);
+  window.setTimeout(finishBrandIntro, document.body.classList.contains('home-editorial') ? 3100 : 1550);
 }
 document.querySelector('#year')?.replaceChildren(String(new Date().getFullYear()));
 document.querySelectorAll('[data-current-year]').forEach((year) => year.textContent = String(new Date().getFullYear()));
@@ -77,7 +80,7 @@ const titleDescriptor = nameTitle?.closest('h1')?.querySelector('em');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (nameTitle && titleDescriptor) {
-  const phrases = ['Web Development', 'AI Video'];
+  const phrases = ['AI Video', 'Web Development'];
   nameTitle.setAttribute('aria-label', nameTitle.textContent.trim());
   titleDescriptor.setAttribute('aria-label', 'Web Development and AI Video');
   if (!prefersReducedMotion) {
@@ -101,7 +104,12 @@ if (nameTitle && titleDescriptor) {
       }
       window.setTimeout(typePhrase, delay);
     };
-    window.setTimeout(typePhrase, 180);
+    const startTyping = () => window.setTimeout(typePhrase, 180);
+    if (document.body.classList.contains('home-editorial') && document.documentElement.classList.contains('intro-pending')) {
+      window.addEventListener('brand-intro-finished', startTyping, { once: true });
+    } else {
+      startTyping();
+    }
   }
 }
 
