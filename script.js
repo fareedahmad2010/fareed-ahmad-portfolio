@@ -1,3 +1,16 @@
+const brandIntro = document.querySelector('.brand-intro');
+if (brandIntro && document.documentElement.classList.contains('intro-pending')) {
+  try { sessionStorage.setItem('fareedIntroSeen', '1'); } catch (error) {}
+  let introFinished = false;
+  const finishBrandIntro = () => {
+    if (introFinished) return;
+    introFinished = true;
+    document.documentElement.classList.add('intro-leaving');
+    window.setTimeout(() => document.documentElement.classList.remove('intro-pending', 'intro-leaving'), 470);
+  };
+  brandIntro.querySelector('.brand-intro-skip')?.addEventListener('click', finishBrandIntro);
+  window.setTimeout(finishBrandIntro, 1550);
+}
 document.querySelector('#year')?.replaceChildren(String(new Date().getFullYear()));
 document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.nav')?.classList.toggle('open'));
 const contactServiceSelect=document.querySelector('#contact-form select[name="service"]');
@@ -95,7 +108,7 @@ if (nameTitle && titleDescriptor && heroDescription) {
 }
 
 const revealTargets = document.querySelectorAll(
-  '.hero-copy, .hero-art, .inner-hero > .eyebrow, .inner-hero > h1, .inner-hero > .lead, .inner-hero > .button, .trust, .section-heading, .service-card, .manifesto-inner, .bottom-cta, .web-showcase, .about-visual, .about-copy > div, .video-feature, .offer-grid article, .sample-card, .contact-intro, .contact-form, .featured-work-heading, .featured-project-card'
+  '.hero-copy, .hero-art, .editorial-section, .inner-hero > .eyebrow, .inner-hero > h1, .inner-hero > .lead, .inner-hero > .button, .trust, .section-heading, .service-card, .manifesto-inner, .bottom-cta, .web-showcase, .about-visual, .about-copy > div, .video-feature, .offer-grid article, .sample-card, .contact-intro, .contact-form, .featured-work-heading, .featured-project-card'
 );
 
 if (revealTargets.length) {
