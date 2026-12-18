@@ -96,7 +96,7 @@ body.menu-open { overflow: hidden; }
 .story-chapter:last-child { padding-right: 0; border-right: 0; }
 .story-chapter:hover { background: linear-gradient(160deg,#f03b5a0b,transparent 70%); }
 .story-chapter-number { grid-row: 1 / 3; color: #f03b5a; font: 400 22px var(--display); }
-.story-chapter > div:nth-child(2) { display: flex; flex-direction: column; align-items: flex-start; }
+.story-chapter > div:nth-child(3) { display: flex; flex-direction: column; align-items: flex-start; }
 .story-chapter small { margin-top: 4px; color: #c5aeb5; font-size: 8px; letter-spacing: .18em; }
 .story-chapter h3 { margin: 16px 0 12px; color: #faf3f4; font: 400 clamp(28px,3vw,42px)/.92 var(--display); text-transform: uppercase; }
 .story-chapter p { max-width: 260px; margin: 0; color: #a99da1; font-size: 11px; line-height: 1.8; }
@@ -381,4 +381,84 @@ body.menu-open { overflow: hidden; }
   :is(.home-editorial,.page-editorial) .nav-list > .nav-service-link,
   :is(.home-editorial,.page-editorial) .nav-list .nav-service-types > summary { grid-template-columns: 32px 1fr 22px; font-size: clamp(28px,8vw,42px); }
   .home-editorial .editorial-hero .hero-role { font-size: clamp(24px,7vw,36px); }
+}
+
+/* Keep the hero, links and platform strip in normal document flow at every width. */
+.home-editorial .hero.editorial-hero {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 1fr auto;
+  align-items: center; justify-content: stretch; gap: 32px 20px;
+  height: auto; min-height: min(760px,calc(100svh - 78px)); max-height: none;
+  padding: clamp(38px,6vw,80px) max(7.5vw,26px) 30px;
+}
+.home-editorial .editorial-hero .hero-copy { grid-column: 1/-1; grid-row: 1; width: 100%; min-width: 0; }
+.home-editorial .editorial-hero h1 {
+  margin: clamp(22px,3.5vw,48px) 0 0; font-size: clamp(64px,11vw,164px);
+  line-height: .95; letter-spacing: .035em; min-height: 0;
+}
+.home-editorial .editorial-hero .hero-name-line {
+  width: fit-content; max-width: 100%; min-height: 0; white-space: normal;
+  word-spacing: .1em; line-height: 1;
+}
+.home-editorial .editorial-hero .hero-role {
+  width: fit-content; max-width: 100%; min-height: 1.35em; margin-top: clamp(12px,2vw,26px);
+  color: #fff; font: 500 clamp(24px,3vw,42px)/1.25 var(--font);
+  letter-spacing: -.025em; text-transform: none;
+}
+.home-editorial .editorial-hero .lead {
+  max-width: 780px; min-height: 0; margin: 12px 0 0;
+  font-size: clamp(15px,1.4vw,19px); line-height: 1.65;
+}
+.home-editorial .editorial-hero .hero-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 24px 0 0;
+}
+.home-editorial .hero-actions > a { margin: 0; min-height: 44px; }
+.home-editorial .hero-actions > .text-link { display: inline-flex; align-items: center; }
+.home-editorial .editorial-hero .hero-bottomline {
+  position: static; grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap;
+  gap: 8px 14px; min-width: 0;
+}
+.home-editorial .editorial-hero .scroll-cue { position: static; grid-column: 2; grid-row: 2; }
+.home-editorial .editorial-hero .hero-index { display: none; }
+.home-editorial .platform-line { position: relative; clear: both; width: 100%; }
+.home-editorial .platform-track, .home-editorial .platform-group { flex-shrink: 0; }
+.home-editorial .platform-group span { flex: none; }
+.home-editorial .platform-line-head { align-items: center; }
+.home-editorial .platform-line-head p { margin: 0; line-height: 1.5; }
+
+/* Give each chapter link its own row and keep headings comfortably spaced. */
+.home-editorial .story-heading { grid-template-columns: minmax(0,1.4fr) minmax(200px,.6fr); gap: clamp(28px,6vw,90px); }
+.home-editorial .story-heading h2 { font-size: clamp(54px,8vw,112px); line-height: .95; letter-spacing: .025em; }
+.home-editorial .story-chapter { grid-template-columns: 31px minmax(0,1fr); grid-template-rows: auto 1fr auto; }
+.home-editorial .story-chapter-number { grid-row: 1/4; }
+.home-editorial .story-chapter > .chapter-symbol { grid-column: 2; grid-row: 1; margin-bottom: 24px; }
+.home-editorial .story-chapter > div:nth-child(3) { grid-column: 2; grid-row: 2; min-width: 0; }
+.home-editorial .story-chapter > a { position: static; grid-column: 2; grid-row: 3; justify-self: end; margin-top: 12px; }
+.home-editorial .story-chapter h3 { line-height: 1; }
+.home-editorial .results-card-top { gap: 12px; }
+.home-editorial .results-spark { flex: none; }
+.home-editorial .results-number { line-height: 1.05; letter-spacing: -.035em; }
+.home-editorial .results-card > * { position: relative; z-index: 1; }
+.home-editorial .service-detail-rail > div { grid-template-columns: minmax(0,1fr) auto; align-items: start; }
+.home-editorial .service-detail-rail p { grid-column: 1/-1; grid-row: 2; }
+.home-editorial .service-detail-rail a { grid-column: 2; grid-row: 1; white-space: normal; }
+.home-editorial .featured-project-hint { top: auto; bottom: 12px; left: 12px; right: auto; }
+.home-editorial .featured-project-footer { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; align-items: start; }
+.home-editorial .featured-project-footer > a { margin: 0; justify-self: start; }
+.home-editorial .video-title span { display: inline-block; padding-left: 6px; vertical-align: middle; }
+@media (max-width: 850px) {
+  .home-editorial .hero.editorial-hero { min-height: min(680px,calc(100svh - 70px)); padding-inline: 6vw; }
+  .home-editorial .story-heading { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .home-editorial .service-detail-rail { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 650px) {
+  .home-editorial .hero.editorial-hero { padding: 34px 22px 24px; gap: 24px 12px; }
+  .home-editorial .editorial-hero h1 { font-size: clamp(52px,15.5vw,96px); margin-top: 22px; }
+  .home-editorial .editorial-hero .hero-role { font-size: clamp(22px,6vw,34px); margin-top: 12px; }
+  .home-editorial .editorial-hero .lead { font-size: 15px; }
+  .home-editorial .hero-actions > .button { padding: 12px 17px; }
+  .home-editorial .story-chapter { grid-template-columns: 28px minmax(0,1fr); }
+  .home-editorial .platform-line-head p { margin-top: 7px; }
+}
+@media (max-width: 480px) {
+  .home-editorial .editorial-hero .scroll-cue { display: none; }
 }

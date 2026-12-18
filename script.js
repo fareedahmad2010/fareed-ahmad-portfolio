@@ -77,16 +77,29 @@ const titleDescriptor = nameTitle?.closest('h1')?.querySelector('em');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (nameTitle && titleDescriptor) {
-  const phrase = titleDescriptor.textContent.trim();
+  const phrases = ['Web Development', 'AI Video'];
   nameTitle.setAttribute('aria-label', nameTitle.textContent.trim());
-  titleDescriptor.setAttribute('aria-label', phrase);
+  titleDescriptor.setAttribute('aria-label', 'Web Development and AI Video');
   if (!prefersReducedMotion) {
+    let phraseIndex = 0;
     let count = 0;
+    let deleting = false;
     titleDescriptor.textContent = '';
     titleDescriptor.classList.add('typewriter-active');
     const typePhrase = () => {
-      titleDescriptor.textContent = phrase.slice(0, ++count);
-      if (count < phrase.length) window.setTimeout(typePhrase, 65);
+      const phrase = phrases[phraseIndex];
+      count += deleting ? -1 : 1;
+      titleDescriptor.textContent = phrase.slice(0, count);
+      let delay = deleting ? 35 : 75;
+      if (!deleting && count === phrase.length) {
+        deleting = true;
+        delay = 3200;
+      } else if (deleting && count === 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 180;
+      }
+      window.setTimeout(typePhrase, delay);
     };
     window.setTimeout(typePhrase, 180);
   }
