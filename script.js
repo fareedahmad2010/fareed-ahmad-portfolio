@@ -1,6 +1,6 @@
 const brandIntro = document.querySelector('.brand-intro');
 if (brandIntro && document.documentElement.classList.contains('intro-pending')) {
-  try { sessionStorage.setItem('fareedIntroSeen', '1'); } catch (error) {}
+  try { sessionStorage.setItem('fareedIntroSeenV2', '1'); } catch (error) {}
   let introFinished = false;
   const finishBrandIntro = () => {
     if (introFinished) return;
