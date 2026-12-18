@@ -9,10 +9,46 @@ if (brandIntro && document.documentElement.classList.contains('intro-pending')) 
     window.setTimeout(() => document.documentElement.classList.remove('intro-pending', 'intro-leaving'), 470);
   };
   brandIntro.querySelector('.brand-intro-skip')?.addEventListener('click', finishBrandIntro);
-  window.setTimeout(finishBrandIntro, 1550);
+  window.setTimeout(finishBrandIntro, document.body.classList.contains('home-editorial') ? 2550 : 1550);
 }
 document.querySelector('#year')?.replaceChildren(String(new Date().getFullYear()));
-document.querySelector('.menu-toggle')?.addEventListener('click',()=>document.querySelector('.nav')?.classList.toggle('open'));
+document.querySelectorAll('[data-current-year]').forEach((year) => year.textContent = String(new Date().getFullYear()));
+
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNavigation = document.querySelector('.nav');
+const closeNavigation = () => {
+  mainNavigation?.classList.remove('open');
+  document.body.classList.remove('menu-open');
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  menuToggle?.setAttribute('aria-label', 'Open navigation menu');
+};
+menuToggle?.addEventListener('click', () => {
+  const opened = mainNavigation?.classList.toggle('open') ?? false;
+  document.body.classList.toggle('menu-open', opened);
+  menuToggle.setAttribute('aria-expanded', String(opened));
+  menuToggle.setAttribute('aria-label', opened ? 'Close navigation menu' : 'Open navigation menu');
+});
+document.querySelector('.nav-close')?.addEventListener('click', closeNavigation);
+mainNavigation?.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener('click', closeNavigation));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mainNavigation?.classList.contains('open')) closeNavigation();
+});
+
+const scrollProgress = document.querySelector('.scroll-progress > span');
+if (scrollProgress) {
+  let progressFrame = 0;
+  const updateScrollProgress = () => {
+    if (progressFrame) return;
+    progressFrame = window.requestAnimationFrame(() => {
+      progressFrame = 0;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      scrollProgress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
+    });
+  };
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress);
+  updateScrollProgress();
+}
 const contactServiceSelect=document.querySelector('#contact-form select[name="service"]');
 const requestedContactService=new URLSearchParams(window.location.search).get('service');
 if(contactServiceSelect&&requestedContactService&&Array.from(contactServiceSelect.options).some(option=>option.value===requestedContactService)){contactServiceSelect.value=requestedContactService;}
@@ -108,13 +144,13 @@ if (nameTitle && titleDescriptor && heroDescription) {
 }
 
 const revealTargets = document.querySelectorAll(
-  '.hero-copy, .hero-art, .editorial-section, .inner-hero > .eyebrow, .inner-hero > h1, .inner-hero > .lead, .inner-hero > .button, .trust, .section-heading, .service-card, .manifesto-inner, .bottom-cta, .web-showcase, .about-visual, .about-copy > div, .video-feature, .offer-grid article, .sample-card, .contact-intro, .contact-form, .featured-work-heading, .featured-project-card'
+  '.hero-copy, .hero-art, .editorial-section, .story-heading, .story-chapter, .inner-hero > .eyebrow, .inner-hero > h1, .inner-hero > .lead, .inner-hero > .button, .trust, .section-heading, .service-card, .service-detail-rail > div, .project-preview-card, .manifesto-inner, .bottom-cta, .web-showcase, .about-visual, .about-copy > div, .about-story, .about-principles article, .notes-grid a, .process-card, .video-feature, .offer-grid article, .sample-card, .contact-intro, .contact-form, .featured-work-heading, .featured-project-card, .home-contact-inner'
 );
 
 if (revealTargets.length) {
   revealTargets.forEach((element) => {
     element.classList.add('motion-reveal');
-    const staggered = element.matches('.service-card, .offer-grid article, .sample-card, .about-copy > div');
+    const staggered = element.matches('.service-card, .offer-grid article, .sample-card, .about-copy > div, .story-chapter, .about-principles article, .notes-grid a, .process-card, .project-preview-card, .featured-project-card');
     const siblingIndex = staggered ? Array.from(element.parentElement?.children ?? []).indexOf(element) : 0;
     element.style.setProperty('--reveal-delay', `${Math.max(0, siblingIndex) * 90}ms`);
   });
