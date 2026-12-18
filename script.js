@@ -74,65 +74,26 @@ if (resultsMarquee && resultsToggle) {
 
 const nameTitle = document.querySelector('.name-flair');
 const titleDescriptor = nameTitle?.closest('h1')?.querySelector('em');
-const heroDescription = nameTitle?.closest('.hero-copy')?.querySelector('.lead');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (nameTitle && titleDescriptor && heroDescription) {
-  const fullName = nameTitle.textContent.trim();
-  const fullDescriptor = titleDescriptor.textContent.trim();
-  nameTitle.setAttribute('aria-label', fullName);
-  titleDescriptor.setAttribute('aria-label', 'Digital Creative, Web Development and AI Video');
-
+if (nameTitle && titleDescriptor) {
+  const phrase = titleDescriptor.textContent.trim();
+  nameTitle.setAttribute('aria-label', nameTitle.textContent.trim());
+  titleDescriptor.setAttribute('aria-label', phrase);
   if (!prefersReducedMotion) {
-    const descriptors = [fullDescriptor, 'Web Development · AI Video'];
-    let nameCount = 0;
-    let descriptorIndex = 0;
-    let descriptorCount = 0;
-    nameTitle.textContent = '';
+    let count = 0;
     titleDescriptor.textContent = '';
-    nameTitle.classList.add('typewriter-active');
-
-    const typeDescriptor = () => {
-      const descriptor = descriptors[descriptorIndex];
-      titleDescriptor.classList.add('typewriter-active');
-      descriptorCount += 1;
-      titleDescriptor.textContent = descriptor.slice(0, descriptorCount);
-      if (descriptorCount < descriptor.length) {
-        window.setTimeout(typeDescriptor, 75);
-      } else {
-        titleDescriptor.classList.remove('typewriter-active');
-        window.setTimeout(eraseDescriptor, 3200);
-      }
+    titleDescriptor.classList.add('typewriter-active');
+    const typePhrase = () => {
+      titleDescriptor.textContent = phrase.slice(0, ++count);
+      if (count < phrase.length) window.setTimeout(typePhrase, 65);
     };
-
-    const eraseDescriptor = () => {
-      titleDescriptor.classList.add('typewriter-active');
-      descriptorCount -= 1;
-      titleDescriptor.textContent = descriptors[descriptorIndex].slice(0, descriptorCount);
-      if (descriptorCount > 0) {
-        window.setTimeout(eraseDescriptor, 32);
-      } else {
-        descriptorIndex = (descriptorIndex + 1) % descriptors.length;
-        window.setTimeout(typeDescriptor, 260);
-      }
-    };
-
-    const typeName = () => {
-      nameCount += 1;
-      nameTitle.textContent = fullName.slice(0, nameCount);
-      if (nameCount < fullName.length) {
-        window.setTimeout(typeName, 75);
-      } else {
-        nameTitle.classList.remove('typewriter-active');
-        window.setTimeout(typeDescriptor, 240);
-      }
-    };
-    window.setTimeout(typeName, 150);
+    window.setTimeout(typePhrase, 180);
   }
 }
 
 const revealTargets = document.querySelectorAll(
-  '.hero-copy, .hero-art, .editorial-section, .story-heading, .story-chapter, .inner-hero > .eyebrow, .inner-hero > h1, .inner-hero > .lead, .inner-hero > .button, .trust, .section-heading, .service-card, .service-detail-rail > div, .project-preview-card, .manifesto-inner, .bottom-cta, .web-showcase, .about-visual, .about-copy > div, .about-story, .about-principles article, .notes-grid a, .process-card, .video-feature, .offer-grid article, .sample-card, .contact-intro, .contact-form, .featured-work-heading, .featured-project-card, .home-contact-inner'
+  '.hero-art, .editorial-section, .story-heading, .story-chapter, .inner-hero > .eyebrow, .inner-hero > h1, .inner-hero > .lead, .inner-hero > .button, .trust, .section-heading, .service-card, .service-detail-rail > div, .project-preview-card, .manifesto-inner, .bottom-cta, .web-showcase, .about-visual, .about-copy > div, .about-story, .about-principles article, .notes-grid a, .process-card, .video-feature, .offer-grid article, .sample-card, .contact-intro, .contact-form, .featured-work-heading, .featured-project-card, .home-contact-inner'
 );
 
 if (revealTargets.length) {

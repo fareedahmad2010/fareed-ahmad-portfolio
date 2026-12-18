@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="cinematic-theme.css?v=20261209-cinematic">
   <script>try{if(!sessionStorage.getItem("fareedIntroSeen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-pending")}catch(e){}</script>
   <link rel="stylesheet" href="studio-design.css?v=20261218-editorial">
-  <link rel="stylesheet" href="reference-flow.css?v=20261218-full-flow4">
+  <link rel="stylesheet" href="reference-flow.css?v=20261218-full-flow6">
 </head>
 <body class="home-editorial">
   <svg class="platform-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -45,26 +45,22 @@
     <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span>MENU</span><i aria-hidden="true">+</i></button>
   </header>
   <nav class="nav" id="main-navigation" aria-label="Main navigation">
-      <div class="nav-heading"><span>Navigate</span><button class="nav-close" type="button" aria-label="Close navigation">×</button></div>
-      <div class="nav-list">
-        <a href="#home"><span>01</span> Home <b>↗</b></a>
-        <a href="#story"><span>02</span> Approach <b>↗</b></a>
-        <a href="#services"><span>03</span> Services <b>↗</b></a>
-        <div class="nav-sublist">
-          <details class="nav-types"><summary><span>↳</span> Web Development <b>⌄</b></summary><div><a href="web-development.html">Web Development page ↗</a><a href="web-development.html#business-websites">Business &amp; corporate</a><a href="web-development.html#ecommerce-websites">E-commerce</a><a href="web-development.html#hotel-travel-websites">Hotel &amp; travel</a><a href="web-development.html#restaurant-cafe-websites">Restaurants &amp; cafes</a><a href="web-development.html#portfolio-websites">Portfolio &amp; personal brand</a><a href="web-development.html#real-estate-websites">Real estate</a></div></details>
-          <a href="ai-video.html"><span>↳</span> AI Video</a>
-        </div>
-        <a href="#portfolio"><span>04</span> Portfolio <b>↗</b></a>
-        <a href="#latest"><span>05</span> Latest work <b>↗</b></a>
-        <a href="about.html"><span>06</span> About <b>↗</b></a>
-        <a href="contact.html"><span>07</span> Contact <b>↗</b></a>
-      </div>
-      <aside class="nav-aside">
-        <span class="eyebrow nav-aside-contact">SAY HELLO</span>
-        <a href="mailto:fareedahmad2010ali@gmail.com">fareedahmad2010ali@gmail.com</a>
-        <a href="https://wa.me/923225586295" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
-      </aside>
-      <div class="nav-footer"><span>FAREED AHMAD / DIGITAL CREATIVE</span><span>© <span data-current-year></span></span></div>
+    <div class="nav-heading"><span>Navigate</span><button class="nav-close" type="button" aria-label="Close navigation">×</button></div>
+    <div class="nav-list">
+      <a href="#home"><span>01</span> Home <b>↗</b></a>
+      <a href="#story"><span>02</span> Approach <b>↗</b></a>
+      <a href="#services"><span>03</span> Services <b>↗</b></a>
+      <details class="nav-types nav-service-types"><summary><span>04</span> Web Development <b>⌄</b></summary>
+        <div class="nav-type-links"><a href="web-development.html">Web Development page ↗</a><a href="web-development.html#business-websites">Business &amp; corporate</a><a href="web-development.html#ecommerce-websites">E-commerce</a><a href="web-development.html#hotel-travel-websites">Hotel &amp; travel</a><a href="web-development.html#restaurant-cafe-websites">Restaurants &amp; cafes</a><a href="web-development.html#portfolio-websites">Portfolio &amp; personal brand</a><a href="web-development.html#real-estate-websites">Real estate</a></div>
+      </details>
+      <a class="nav-service-link" href="ai-video.html"><span>05</span> AI Video <b>↗</b></a>
+      <a href="#portfolio"><span>06</span> Portfolio <b>↗</b></a>
+      <a href="#latest"><span>07</span> Latest work <b>↗</b></a>
+      <a href="about.html"><span>08</span> About <b>↗</b></a>
+      <a href="contact.html"><span>09</span> Contact <b>↗</b></a>
+    </div>
+    <aside class="nav-aside"><span class="eyebrow nav-aside-contact">SAY HELLO</span><a href="mailto:fareedahmad2010ali@gmail.com">fareedahmad2010ali@gmail.com</a><a href="https://wa.me/923225586295" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a></aside>
+    <div class="nav-footer"><span>FAREED AHMAD / DIGITAL CREATIVE</span><span>© <span data-current-year></span></span></div>
   </nav>
 
   <main>
@@ -73,7 +69,7 @@
       <div class="hero-halo" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="eyebrow"><i></i> INDEPENDENT DIGITAL CREATIVE</div>
-        <h1 id="hero-title"><span class="hero-name-line name-flair">Fareed Ahmad</span><em class="hero-role">Digital Creative</em></h1>
+        <h1 id="hero-title"><span class="hero-name-line name-flair">Fareed Ahmad</span><em class="hero-role">I built this portfolio.</em></h1>
         <p class="lead">I build thoughtful websites and create AI-assisted videos for businesses and creators.</p>
         <div class="hero-actions"><a class="button button-light" href="#contact">Start a project <span>↗</span></a><a class="text-link" href="#portfolio">Explore selected work <span>↓</span></a></div>
       </div>
@@ -149,6 +145,6 @@
 
   <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">F<span>.</span></span><span>FAREED AHMAD<small>DIGITAL CREATIVE</small></span></a><span>Independent creative partner for ambitious businesses.</span><span>© <span id="year"></span> Fareed Ahmad</span><a class="back-to-top" href="#home">BACK TO TOP ↑</a></footer>
   <script src="portfolio.js"></script>
-  <script src="script.js?v=20261218-full-flow4"></script>
+  <script src="script.js?v=20261218-full-flow6"></script>
 </body>
 </html>
