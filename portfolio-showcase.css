@@ -1,5 +1,5 @@
 /* Portfolio concepts and service artwork */
-.concept-collection { margin-top: clamp(64px, 9vw, 130px); }
+.concept-collection { margin-top: clamp(64px, 9vw, 130px); scroll-margin-top: 96px; }
 .concept-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .concept-heading h2, .concept-heading h3 { margin: 12px 0 0; font: 400 clamp(42px, 6.5vw, 88px)/.95 var(--display); letter-spacing: .025em; text-transform: uppercase; }
 .concept-heading p { max-width: 420px; margin: 0; color: #c4b8bc; line-height: 1.7; }
@@ -48,7 +48,8 @@
 .concept-detail-cta .text-link { color: #e9dfe2; }
 /* The numbered rail follows the current home section on wide screens. */
 .section-rail { display: none; }
-@media (min-width: 1350px) {
+@media (min-width: 1100px) {
+  .home-editorial .wrap { width: min(1160px, calc(100% - 160px)); }
   .home-editorial .section-rail { position: fixed; z-index: 35; top: 78px; bottom: 0; left: 0; width: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #120e11ed; border-right: 1px solid #4a2d36; }
   .section-rail a { position: relative; display: grid; place-items: center; width: 38px; height: clamp(28px, 4.4vh, 42px); color: #baa9af; font: 600 13px var(--font); border-radius: 50%; }
   .section-rail a:hover, .section-rail a[aria-current="location"] { color: #ff5873; background: #f03b5a16; }
