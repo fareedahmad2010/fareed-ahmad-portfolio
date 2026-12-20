@@ -1,6 +1,6 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const cards = [...document.querySelectorAll('.concept-card, .service-feature-card')];
+  const cards = [...document.querySelectorAll('.concept-card, .service-feature-card, .ai-type-card')];
   let observer;
 
   if (cards.length && 'IntersectionObserver' in window && !reduceMotion.matches) {
