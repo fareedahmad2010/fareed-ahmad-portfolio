@@ -1,0 +1,32 @@
+.home-portfolio .project-preview-image.has-reference-art {
+  aspect-ratio: 809 / 507;
+  background: #111017;
+}
+.home-portfolio .has-reference-art::before,
+.home-portfolio .has-reference-art::after { display: none; }
+.home-portfolio .has-reference-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: none;
+}
+.home-portfolio .project-preview-card:hover .has-reference-art img,
+.home-portfolio .project-preview-card:focus-visible .has-reference-art img {
+  transform: none;
+  filter: none;
+}
+.home-portfolio .project-preview-copy h3 {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+.home-portfolio .home-reference-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #ff7488;
+  font: 600 13px/1.5 var(--font);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
