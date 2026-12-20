@@ -14,7 +14,8 @@
 }
 .service-preview-heading h2 em { color: #f03b5a; font-style: normal; }
 .service-preview figure {
-  margin: 0;
+  max-width: 720px;
+  margin: 0 auto;
   overflow: hidden;
   border: 1px solid #4b2730;
   border-radius: 12px;
