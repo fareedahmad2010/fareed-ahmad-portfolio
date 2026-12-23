@@ -105,7 +105,9 @@ if (nameTitle && titleDescriptor) {
       window.setTimeout(typePhrase, delay);
     };
     const startTyping = () => window.setTimeout(typePhrase, 180);
-    if (document.body.classList.contains('home-editorial') && document.documentElement.classList.contains('intro-pending')) {
+    if (document.body.classList.contains('home-editorial') && document.documentElement.classList.contains('entry-menu-open')) {
+      window.addEventListener('entry-menu-closed', startTyping, { once: true });
+    } else if (document.body.classList.contains('home-editorial') && document.documentElement.classList.contains('intro-pending')) {
       window.addEventListener('brand-intro-finished', startTyping, { once: true });
     } else {
       startTyping();

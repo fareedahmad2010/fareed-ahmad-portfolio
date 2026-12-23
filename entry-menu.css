@@ -1,0 +1,73 @@
+.entry-menu { display: none; }
+html.entry-menu-open, html.entry-menu-open body { overflow: hidden; }
+html.entry-menu-open body > :not(.brand-intro):not(.entry-menu) { display: none !important; }
+html.entry-menu-open .entry-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  display: block;
+  overflow: auto;
+  color: #f8f4f3;
+  background: radial-gradient(ellipse at 85% 8%, #4b101f 0%, transparent 42%), #0b090c;
+  font-family: 'DM Sans', Arial, sans-serif;
+  scrollbar-color: #783143 #100d11;
+}
+html.intro-pending .entry-menu { visibility: hidden; }
+.entry-inner {
+  width: min(1120px, 100%);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(24px, 4.5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(22px, 3.2vw, 44px);
+  box-sizing: border-box;
+}
+.entry-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; line-height: 1.2; }
+.entry-brand small { display: block; margin-top: 4px; color: #bbb0b5; font-size: 10px; text-transform: uppercase; letter-spacing: .18em; }
+.entry-mark { display: grid; place-content: center; position: relative; width: 45px; height: 45px; border: 1px solid #923046; border-radius: 50%; font: 700 27px/1 'Bebas Neue', Arial, sans-serif; }
+.entry-mark span { color: #ff3958; position: absolute; left: 27px; top: 22px; }
+.entry-heading p { margin: 0 0 9px; }
+.entry-eyebrow, .entry-card-top { color: #d3b7c0; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.entry-eyebrow span { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #ff3958; box-shadow: 0 0 15px #ff395880; }
+.entry-heading h1 { margin: 0; color: #f8f4f3; font-family: 'Space Grotesk', 'DM Sans', Arial, sans-serif; font-size: clamp(32px, 5.3vw, 72px); line-height: 1.03; letter-spacing: -.055em; }
+.entry-heading h1 em { color: #ff3958; font-style: normal; }
+.entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 20px); }
+.entry-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: clamp(150px, 19vw, 220px);
+  padding: clamp(15px, 2.3vw, 30px);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid #49232e;
+  border-radius: 18px;
+  color: #f8f4f3;
+  text-decoration: none;
+  background: linear-gradient(135deg, #1d151b, #120f13 72%);
+  transition: border-color .25s, background .25s, transform .25s;
+}
+.entry-card::after { content: ''; position: absolute; right: -38px; bottom: -75px; width: 155px; height: 155px; border: 1px solid #ff395825; border-radius: 50%; box-shadow: 0 0 0 17px #ff39580a, 0 0 0 34px #ff395808; pointer-events: none; }
+.entry-card:hover, .entry-card:focus-visible { transform: translateY(-3px); border-color: #ff3958; background: linear-gradient(135deg, #341722, #171016 72%); }
+.entry-card:focus-visible { outline: 2px solid #ff7590; outline-offset: 3px; }
+.entry-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.entry-card-top svg { flex: 0 0 auto; width: clamp(23px, 3vw, 36px); height: clamp(23px, 3vw, 36px); fill: none; stroke: #ff4563; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.entry-card-title { font-family: 'Space Grotesk', 'DM Sans', Arial, sans-serif; font-size: clamp(22px, 3.2vw, 42px); font-weight: 700; line-height: 1.08; letter-spacing: -.045em; overflow-wrap: normal; }
+.entry-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #c2b4bb; font-size: clamp(11px, 1.2vw, 15px); }
+.entry-card-bottom b { color: #ff4563; font-size: 22px; font-weight: 500; line-height: 1; }
+@media (max-width: 520px) {
+  .entry-inner { padding: 20px 15px; gap: 22px; }
+  .entry-card { min-height: 150px; padding: 13px 11px; border-radius: 13px; gap: 9px; }
+  .entry-card-top { font-size: 8px; letter-spacing: .07em; }
+  .entry-card-title { font-size: clamp(19px, 5.2vw, 25px); }
+  .entry-card-bottom { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry-card { transition: none; }
+  .entry-card:hover, .entry-card:focus-visible { transform: none; }
+}
