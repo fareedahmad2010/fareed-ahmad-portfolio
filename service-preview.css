@@ -44,3 +44,6 @@
   .service-preview { width: calc(100% - 40px); }
   .service-preview figcaption { font-size: 11px; }
 }
+/* The AI hero keeps its background video and uses the full width for its copy. */
+.page-editorial .video-hero.service-page-hero { grid-template-columns: minmax(0, 1fr); }
+.video-hero .service-hero-copy { max-width: 800px; }
