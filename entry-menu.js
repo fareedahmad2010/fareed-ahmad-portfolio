@@ -17,7 +17,7 @@
   });
 
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#entry' || !location.hash) {
+    if (location.hash === '#entry') {
       root.classList.add('entry-menu-open');
     } else {
       closeMenu();
