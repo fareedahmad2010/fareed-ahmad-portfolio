@@ -146,6 +146,11 @@ if (revealTargets.length) {
 }
 
 const scrollVideoFrames = [...document.querySelectorAll('[data-scroll-video]')];
+document.querySelectorAll('#services .service-card-video > video').forEach((video) => {
+  video.defaultPlaybackRate = 0.5;
+  video.playbackRate = 0.5;
+  video.addEventListener('loadedmetadata', () => { video.playbackRate = 0.5; });
+});
 
 if (scrollVideoFrames.length && 'IntersectionObserver' in window) {
   const scrollVideoObserver = new IntersectionObserver((entries) => {

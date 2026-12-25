@@ -41,3 +41,51 @@
   height: 100%;
   object-fit: contain;
 }
+.home-portfolio .project-preview-image.has-reference-art video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A soft focus on the two homepage service showreels; keep card text crisp. */
+#services .service-card-video > video {
+  filter: blur(1.5px);
+  transform: scale(1.012);
+}
+
+/* Titles remain sharp above the softly focused video. */
+#services .service-video-title {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: clamp(18px, 3vw, 42px);
+  background: linear-gradient(180deg, transparent 38%, #08070924 55%, #080709d9 100%);
+  color: #fff;
+  pointer-events: none;
+}
+#services .service-video-kicker {
+  font: 700 clamp(10px, 1.1vw, 13px)/1.2 "DM Sans", "Segoe UI", sans-serif;
+  letter-spacing: .16em;
+  color: #ff8395;
+}
+#services .service-video-headline {
+  max-width: 12ch;
+  font: 700 clamp(25px, 4vw, 56px)/1.02 "DM Sans", "Segoe UI", sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  text-shadow: 0 2px 16px #0008;
+}
+#services .service-video-headline em { color: #ff536e; font-style: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-motion .service-feature-card:not(.is-in-view) .service-video-title {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  #services .service-video-title { transition: opacity .65s ease, translate .65s ease; }
+}
