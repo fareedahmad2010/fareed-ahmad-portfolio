@@ -1,0 +1,68 @@
+/* Cropped showreels and motion accents for the studio's service cards. */
+.ai-showreel-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #140b0e;
+  background-image: url('assets/ai-flex-poster.jpg');
+  background-position: center;
+  background-size: cover;
+}
+.home-portfolio .project-preview-image.ai-showreel-frame {
+  background-image: url('assets/ai-flex-poster.jpg');
+  background-position: center;
+  background-size: cover;
+}
+video.ai-cropped-video,
+.home-portfolio .project-preview-image.ai-showreel-frame video.ai-cropped-video,
+.featured-project-media > video.ai-cropped-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
+}
+.page-editorial .video-hero.service-page-hero {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+}
+.ai-hero-showreel {
+  width: 100%;
+  aspect-ratio: 2.16;
+  border: 1px solid #753043;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px #0008;
+}
+.ai-showreel-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 28%, #ff52612b 46%, #ffd0d322 50%, transparent 68%);
+  transform: translateX(-120%);
+  animation: studio-sweep 6s ease-in-out infinite;
+}
+.home-editorial .home-portfolio .project-preview-image.ai-showreel-frame::after { display: block; }
+.ai-hero-showreel, .service-feature-card:has(.ai-showreel-frame), .project-preview-card:has(.ai-showreel-frame) {
+  animation: studio-glow 4.5s ease-in-out infinite;
+}
+.project-preview-card:has(.ai-showreel-frame) { animation-delay: 1s; }
+@keyframes studio-sweep {
+  0%, 18% { transform: translateX(-120%); }
+  62%, 100% { transform: translateX(120%); }
+}
+@keyframes studio-glow {
+  0%, 100% { box-shadow: 0 0 0 1px #f03b5a25, 0 8px 28px #0005; }
+  50% { box-shadow: 0 0 0 1px #f03b5a80, 0 8px 34px #e829492b; }
+}
+@media (max-width: 900px) {
+  .page-editorial .video-hero.service-page-hero { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  video.ai-cropped-video { visibility: hidden; }
+  .ai-showreel-frame::after { display: none; animation: none; }
+  .ai-hero-showreel, .service-feature-card:has(.ai-showreel-frame), .project-preview-card:has(.ai-showreel-frame) { animation: none; }
+}
+
+.page-editorial .video-hero > video.hero-background-video.ai-cropped-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
