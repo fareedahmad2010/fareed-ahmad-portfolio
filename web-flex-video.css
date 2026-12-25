@@ -31,7 +31,7 @@
   62%, 100% { transform: translateX(120%); }
 }
 .page-editorial .web-hero.service-page-hero {
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 .web-hero-video { width: 100%; aspect-ratio: 2.16; border: 1px solid #603346; border-radius: 12px; }
 .web-flex-preview .web-flex-video { aspect-ratio: 2.16; border: 1px solid #4b2730; border-radius: 12px; }

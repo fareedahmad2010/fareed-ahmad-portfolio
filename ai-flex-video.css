@@ -24,7 +24,7 @@ video.ai-cropped-video,
   object-position: center top;
 }
 .page-editorial .video-hero.service-page-hero {
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 .ai-hero-showreel {
   width: 100%;

@@ -89,3 +89,73 @@
   }
   #services .service-video-title { transition: opacity .65s ease, translate .65s ease; }
 }
+
+/* Portfolio previews use the moving footage as a subtle background for the full service description. */
+#portfolio .project-preview-image { position: relative; overflow: hidden; isolation: isolate; }
+#portfolio .project-preview-image > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .42;
+  filter: blur(8px);
+  transform: scale(1.06);
+}
+#portfolio .portfolio-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(22px, 4vw, 60px);
+  background: linear-gradient(145deg, #100b10e8 0%, #130c13d9 58%, #250b15e8 100%);
+  color: #fff;
+  pointer-events: none;
+}
+#portfolio .portfolio-video-kicker {
+  color: #ff8297;
+  font: 700 clamp(10px, 1vw, 13px)/1.3 "DM Sans", "Segoe UI", sans-serif;
+  letter-spacing: .16em;
+}
+#portfolio .portfolio-video-heading {
+  max-width: 12ch;
+  font: 700 clamp(32px, 4.6vw, 70px)/1.02 "DM Sans", "Segoe UI", sans-serif;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+#portfolio .portfolio-video-heading em { color: #ff536e; font-style: normal; }
+#portfolio .portfolio-video-description {
+  max-width: 35ch;
+  color: #eee4e8;
+  font: 500 clamp(14px, 1.35vw, 20px)/1.55 "DM Sans", "Segoe UI", sans-serif;
+}
+#portfolio .portfolio-video-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+#portfolio .portfolio-video-tags > span {
+  border: 1px solid #ff829754;
+  border-radius: 99px;
+  padding: 6px 10px;
+  color: #f7e8ed;
+  font: 600 12px/1.2 "DM Sans", "Segoe UI", sans-serif;
+}
+#portfolio .portfolio-video-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff8297;
+  font: 700 14px/1.3 "DM Sans", "Segoe UI", sans-serif;
+}
+#portfolio .portfolio-video-action b { font-size: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  #portfolio .project-preview-card:hover .portfolio-video-action b,
+  #portfolio .project-preview-card:focus-visible .portfolio-video-action b { transform: translate(3px, -3px); }
+  #portfolio .portfolio-video-action b { transition: transform .25s ease; }
+}
+@media (max-width: 480px) {
+  #portfolio .portfolio-video-overlay { gap: 10px; padding: 20px; }
+  #portfolio .portfolio-video-heading { font-size: clamp(28px, 9vw, 42px); }
+  #portfolio .portfolio-video-description { font-size: 14px; line-height: 1.4; }
+}
